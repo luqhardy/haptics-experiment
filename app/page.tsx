@@ -40,12 +40,33 @@ function HapticButtonEvenStronger() {
   );
 }
 
+function HapticButtonPulsing() {
+  const { triggerHaptic } = useHaptic();
+
+  const pulseHaptics = () => {
+    // Attempt multiple rapid triggers (pulsing effect)
+    triggerHaptic();
+    setTimeout(triggerHaptic, 150);
+    setTimeout(triggerHaptic, 300);
+  };
+
+  return (
+    <button 
+      onClick={pulseHaptics}
+      className="px-6 py-3 m-2 bg-purple-600 text-white font-medium rounded-xl hover:bg-purple-700 active:bg-purple-800 transition-colors shadow-md shadow-purple-500/20"
+    >
+      Feel PULSING Haptic (iOS workaround)
+    </button>
+  );
+}
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <HapticButton />
       <HapticButtonStrong />
       <HapticButtonEvenStronger />
+      <HapticButtonPulsing />
     </div>
   );
 }
